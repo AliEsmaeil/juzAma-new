@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – JuzAma | جزء عمّ</title>
+  <meta name="description"
+    content="Privacy Policy for JuzAma | جزء عمّ app – how we collect, use, and protect your personal information.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Cairo:wght@700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #b8860b;
+      --primary-light: #d4a017;
+      --primary-dark: #8b6508;
+      --gold-glow: rgba(184, 134, 11, 0.3);
+      --text: #1a1a1a;
+      --muted: #5a4a2a;
+      --card-bg: rgba(255, 255, 255, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(160deg, #fff8e7 0%, #fde9a2 30%, #c8950e 65%, #5a3a00 100%);
+      min-height: 100vh;
+      color: var(--text);
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 36px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(184, 134, 11, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.25em;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .nav-links a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 20px;
+      font-size: 0.9em;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a.active {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 2px;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 860px;
+      margin: auto;
+      padding: 50px 24px 60px;
+      animation: fadeInUp 0.9s ease-in-out;
+    }
+
+    /* ── LOGO ── */
+    .logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .logo img {
+      height: 220px;
+      animation: float 3.5s ease-in-out infinite;
+      filter: drop-shadow(0 8px 22px var(--gold-glow));
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .page-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 0.78em;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(255, 255, 255, 0.5);
+    }
+
+    p.subtitle {
+      font-size: 0.95em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ── STORE BUTTONS ── */
+    .store-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 26px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 700;
+      font-size: 1em;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 14px rgba(184, 134, 11, 0.18);
+    }
+
+    .store-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px var(--gold-glow);
+      text-decoration: none;
+    }
+
+    .store-btn img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+    }
+
+    .download-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(184, 134, 11, 0.15);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 8px 32px rgba(90, 58, 0, 0.1);
+      margin-bottom: 24px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(184, 134, 11, 0.16);
+    }
+
+    .card-icon {
+      font-size: 1.8em;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.3em;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(184, 134, 11, 0.2);
+    }
+
+    h3 {
+      font-size: 1.05em;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 16px 0 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      line-height: 1.75;
+      color: #2a2a2a;
+      font-size: 0.97em;
+    }
+
+    ul {
+      margin-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      line-height: 1.65;
+      color: #2a2a2a;
+      font-size: 0.96em;
+    }
+
+    ul ul li {
+      margin-bottom: 5px;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #3d2200 100%);
+      color: rgba(255, 255, 255, 0.92);
+      padding: 40px 24px 28px;
+      text-align: center;
+      font-size: 0.95em;
+      margin-top: 50px;
+      border-radius: 20px;
+    }
+
+    .footer-brand {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.5em;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .footer-tagline {
+      font-size: 0.88em;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 24px;
+    }
+
+    .footer-download h3 {
+      font-size: 1.05em;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .footer-links {
+      margin: 20px 0 10px;
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, 0.8);
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    footer a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      margin-top: 14px;
+      font-size: 0.82em;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), transparent);
+      margin: 0 auto 24px;
+      border-radius: 2px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.7em;
+      }
+
+      nav {
+        padding: 14px 18px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- navigation -->
+  <nav>
+    <a class="nav-brand" href="index.html">JuzAma | جزء عمّ</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html" class="active">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="delete_account.html">Delete Account</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- logo -->
+    <div class="logo">
+      <img src="images/logo.png" alt="JuzAma | جزء عمّ Logo">
+    </div>
+
+    <!-- page header -->
+    <div class="page-header">
+      <div class="page-badge">🔒 Legal</div>
+      <h1>Privacy Policy</h1>
+      <p class="subtitle">Last updated: February 23, 2026</p>
+    </div>
+
+    <!-- Introduction -->
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <p>
+        This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your
+        information when You use the <strong>JuzAma | جزء عمّ</strong> Service and tells You about Your privacy rights
+        and how the law protects You.
+      </p>
+      <p>
+        We use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection
+        and use of information in accordance with this Privacy Policy.
+      </p>
+    </div>
+
+    <!-- Interpretation and Definitions -->
+    <div class="card">
+      <div class="card-icon">📖</div>
+      <h2>Interpretation and Definitions</h2>
+
+      <h3>Interpretation</h3>
+      <p>
+        The words whose initial letters are capitalized have meanings defined under the following conditions. The
+        following definitions shall have the same meaning regardless of whether they appear in singular or in plural.
+      </p>
+
+      <h3>Definitions</h3>
+      <p>For the purposes of this Privacy Policy:</p>
+
+      <ul>
+        <li><strong>Account</strong>: a unique account created for You to access our Service or parts of our Service.
+        </li>
+        <li><strong>Affiliate</strong>: an entity that controls, is controlled by, or is under common control with a
+          party.</li>
+        <li><strong>Application</strong>: refers to <strong>JuzAma | جزء عمّ</strong>, the software program provided by
+          the Company.</li>
+        <li><strong>Company</strong>: refers to RaR-IT, and is referred to as "We", "Us", or "Our".</li>
+        <li><strong>Device</strong>: any device that can access the Service such as a computer, a cell phone or a
+          digital tablet.</li>
+        <li><strong>Personal Data</strong>: any information that relates to an identified or identifiable individual.
+        </li>
+        <li><strong>Service</strong>: refers to the Application.</li>
+        <li><strong>Service Provider</strong>: any natural or legal person who processes the data on behalf of the
+          Company.</li>
+        <li><strong>Usage Data</strong>: data collected automatically, either generated by the use of the Service or
+          from the Service infrastructure itself.</li>
+        <li><strong>You</strong>: the individual accessing or using the Service.</li>
+      </ul>
+    </div>
+
+    <!-- Collecting and Using Personal Data -->
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h2>Collecting and Using Your Personal Data</h2>
+
+      <h3>Types of Data Collected</h3>
+      <h3>Personal Data</h3>
+      <p>
+        While using Our Service, We may ask You to provide Us with certain personally identifiable information that can
+        be used to contact or identify You. This may include:
+      </p>
+
+      <ul>
+        <li>Name</li>
+        <li>Email address</li>
+        <li>Age</li>
+      </ul>
+    </div>
+
+    <!-- Application Data -->
+    <div class="card">
+      <div class="card-icon">📍</div>
+      <h2>Information Collected while Using the Application</h2>
+      <p>
+        While using Our Application, we may collect, with Your prior permission, information regarding Your location.
+      </p>
+      <p>
+        This information is used to provide and improve Our Service. It may be stored on Your device or uploaded to Our
+        servers or those of a Service Provider.
+      </p>
+      <p>
+        You can enable or disable access to this information at any time through Your Device settings.
+      </p>
+    </div>
+
+    <!-- Use of Personal Data -->
+    <div class="card">
+      <div class="card-icon">🔧</div>
+      <h2>Use of Your Personal Data</h2>
+      <p>The Company may use Personal Data for purposes including:</p>
+
+      <ul>
+        <li>To provide and maintain our Service.</li>
+        <li>To manage Your Account.</li>
+        <li>For the performance of a contract.</li>
+        <li>To contact You.</li>
+        <li>To provide You with news, offers, and general information.</li>
+        <li>To manage Your requests.</li>
+        <li>For business transfers.</li>
+        <li>For other purposes.</li>
+      </ul>
+    </div>
+
+    <!-- Retention -->
+    <div class="card">
+      <div class="card-icon">🗄️</div>
+      <h2>Retention of Your Personal Data</h2>
+      <p>
+        The App will retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy
+        Policy. We will retain and use Your Personal Data to the extent necessary to comply with our legal obligations,
+        resolve disputes, and enforce our legal agreements and policies.
+      </p>
+      <p>
+        The App will also retain Usage Data for internal analysis purposes. Usage Data is generally retained for a
+        shorter period of time, except when this data is used to strengthen the security or to improve the functionality
+        of Our Service, or We are legally obligated to retain this data for longer periods.
+      </p>
+    </div>
+
+    <!-- Transfer -->
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <h2>Transfer of Your Personal Data</h2>
+      <p>
+        Your information, including Personal Data, is processed at the Company's operating offices and in any other
+        places where the parties involved in the processing are located. This information may be transferred to — and
+        maintained on — computers located outside of Your state, province, country or other governmental jurisdiction
+        where the data protection laws may differ.
+      </p>
+      <p>
+        Your consent to this Privacy Policy followed by Your submission of such information represents Your agreement to
+        that transfer. The Company will take all steps reasonably necessary to ensure that Your data is treated
+        securely.
+      </p>
+    </div>
+
+    <!-- Delete Data -->
+    <div class="card">
+      <div class="card-icon">🗑️</div>
+      <h2>Delete Your Personal Data</h2>
+      <p>
+        You have the right to delete or request that We assist in deleting the Personal Data that We have collected
+        about You.
+      </p>
+      <p>
+        You may update, amend, or delete Your information at any time by signing in to Your Account and visiting the
+        account settings section. You may also contact Us to request access to, correct, or delete any personal
+        information that You have provided to Us.
+      </p>
+      <p>
+        You can check how to delete your account from the
+        <a href="delete_account.html">Account Deletion page</a>.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <div class="card">
+      <div class="card-icon">✉️</div>
+      <h2>Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy, you can contact us:</p>
+      <p>By email: <a href="mailto:aman@dev.com.com">aman@dev.com</a></p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-brand">JuzAma | جزء عمّ</div>
+      <div class="footer-tagline">تطبيق القرآن الكريم للأطفال</div>
+      <div class="divider"></div>
+      <div class="footer-download">
+        <h3>Download the App</h3>
+        <div class="download-buttons">
+          <a href="https://play.google.com/store/apps/details?id=com.aman.juzama" class="store-btn"
+            style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.4);color:#fff;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+              alt="Google Play">
+            <span>Google Play</span>
+          </a>
+          <a href="#" class="store-btn"
+            style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.4);color:#fff;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/31/Apple_logo_white.svg" alt="App Store">
+            <span>App Store</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a> |
+        <a href="privacy.html">Privacy Policy</a> |
+        <a href="terms.html">Terms &amp; Conditions</a> |
+        <a href="delete_account.html">Delete Account</a>
+      </div>
+      <p class="footer-copy">All Rights Reserved &copy; 2026 JuzAma | جزء عمّ</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>

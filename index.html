@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JuzAma | جزء عمّ – تطبيق تعلم القرآن للأطفال</title>
+  <meta name="description"
+    content="تطبيق جزء عمّ – رفيق طفلك لتعلّم وتلاوة وفهم الجزء الثلاثين من القرآن الكريم بطريقة ممتعة وتفاعلية.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #b8860b;
+      --primary-light: #d4a017;
+      --primary-dark: #8b6508;
+      --gold-glow: rgba(184, 134, 11, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(160deg, #fff8e7 0%, #fde9a2 30%, #c8950e 65%, #5a3a00 100%);
+      min-height: 100vh;
+      color: #1a1a1a;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184, 134, 11, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      font-size: 1.4em;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+      margin-inline-start: 20px;
+      font-size: 0.92em;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a.active {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 2px;
+    }
+
+    /* ── HERO ── */
+    header {
+      padding: 70px 24px 40px;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    .logo-img {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      height: 260px;
+      animation: float 3.5s ease-in-out infinite;
+      filter: drop-shadow(0 8px 24px var(--gold-glow));
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 3em;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      line-height: 1.2;
+      text-shadow: 0 2px 8px rgba(255, 255, 255, 0.6);
+    }
+
+    .hero-desc {
+      font-size: 1.15em;
+      max-width: 680px;
+      margin: 0 auto 36px;
+      line-height: 2;
+      color: #3d2600;
+      opacity: 0.9;
+    }
+
+    /* ── DOWNLOAD BUTTONS (hero) ── */
+    .download-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .store-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 26px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 700;
+      font-size: 1em;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 14px rgba(184, 134, 11, 0.18);
+    }
+
+    .store-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px var(--gold-glow);
+    }
+
+    .store-btn img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+    }
+
+    /* ── BADGE ── */
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 0.82em;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 14px var(--gold-glow);
+    }
+
+    /* ── BANNER ── */
+    .banner {
+      width: 100%;
+      padding: 0 10vw;
+      box-sizing: border-box;
+      opacity: 0;
+      animation: fadeInUp 1.4s 0.3s ease forwards;
+      margin: 30px 0 60px;
+    }
+
+    .banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 20px;
+      box-shadow: 0 16px 50px rgba(90, 58, 0, 0.22);
+    }
+
+    /* ── FEATURES STRIP ── */
+    .features {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 0 24px 60px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(184, 134, 11, 0.2);
+      border-radius: 18px;
+      padding: 28px 24px;
+      width: 200px;
+      box-shadow: 0 6px 22px rgba(184, 134, 11, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 36px var(--gold-glow);
+    }
+
+    .feature-icon {
+      font-size: 2.4em;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 1em;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .feature-card p {
+      font-size: 0.85em;
+      color: #555;
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #3d2200 100%);
+      color: rgba(255, 255, 255, 0.92);
+      padding: 40px 24px 28px;
+      text-align: center;
+      font-size: 0.95em;
+    }
+
+    .footer-brand {
+      font-size: 1.5em;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .footer-tagline {
+      font-size: 0.88em;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 24px;
+    }
+
+    .footer-download h3 {
+      font-size: 1.05em;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .footer-links {
+      margin: 20px 0 10px;
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, 0.8);
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    footer a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      margin-top: 14px;
+      font-size: 0.82em;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+      margin: 0 auto 30px;
+      border-radius: 2px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2em;
+      }
+
+      nav {
+        padding: 14px 20px;
+      }
+
+      .banner {
+        padding: 0 4vw;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- navigation -->
+  <nav>
+    <a href="index.html" class="nav-brand">JuzAma | جزء عمّ</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="terms.html">الشروط</a>
+      <a href="delete_account.html">حذف الحساب</a>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <header>
+    <img class="logo-img" src="images/logo.png" alt="شعار JuzAma | جزء عمّ">
+    <div class="badge">✨ تطبيق القرآن الكريم للأطفال</div>
+    <h1>JuzAma | جزء عمّ</h1>
+    <p class="hero-desc">
+      تطبيق جزء عمّ هو رفيق طفلك لتعلّم، وتلاوة، وفهم الجزء الثلاثين من القرآن الكريم بطريقة ممتعة وتفاعلية.
+      يحتوي على فيديوهات تلاوة وتفسير مبسطة، مع مراحل تعليمية، واختبارات مشوقة، وهدايا تشجيعية للأطفال.
+    </p>
+
+  </header>
+
+  <!-- banner -->
+  <div class="banner">
+    <img src="images/banner.png" alt="صورة تطبيق JuzAma | جزء عمّ">
+  </div>
+
+  <!-- features -->
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">📖</div>
+      <h3>تلاوة القرآن</h3>
+      <p>استمع وتعلم الجزء الثلاثين كاملاً</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎥</div>
+      <h3>فيديوهات تعليمية</h3>
+      <p>تفسير وشرح مبسط لكل سورة</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎮</div>
+      <h3>اختبارات تفاعلية</h3>
+      <p>تحديات ممتعة لقياس الحفظ</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎁</div>
+      <h3>هدايا تشجيعية</h3>
+      <p>مكافآت لتحفيز الطفل وتشجيعه</p>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div class="footer-brand">JuzAma | جزء عمّ</div>
+    <div class="footer-tagline">تطبيق القرآن الكريم للأطفال</div>
+
+    <div class="divider"></div>
+
+    <div class="footer-download">
+      <h3>تحميل التطبيق</h3>
+      <div class="download-buttons">
+        <a href="https://play.google.com/store/apps/details?id=com.aman.juzama" class="store-btn"
+          style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.4);color:#fff;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+            alt="Google Play">
+          <span>Google Play</span>
+        </a>
+        <a href="#" class="store-btn"
+          style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.4);color:#fff;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/31/Apple_logo_white.svg" alt="App Store">
+          <span>App Store</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <a href="privacy.html">سياسة الخصوصية</a> |
+      <a href="terms.html">الشروط والأحكام</a>
+    </div>
+    <p class="footer-copy">جميع الحقوق محفوظة © 2026 JuzAma | جزء عمّ</p>
+  </footer>
+
+</body>
+
+</html>
